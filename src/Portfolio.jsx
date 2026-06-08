@@ -27,127 +27,85 @@ import {
    The whole site renders from this one friendly object.
    ============================================================ */
 const DATA = {
-  name: "Alex Rivera",
+  name: "Elizabeth Akopov",
   role: "Software Engineer",
   tagline:
-    "A curious, nature-loving CS new grad who builds joyful software, plants too many tomatoes, and ships things that actually work.",
-  location: "Portland, OR",
-  resumeUrl: "#", // link to your hosted resume PDF
-  email: "alex.rivera@example.com",
+    "A Software Engineering grad who grows reliable distributed systems, full-stack apps, and cloud-hosted services — learns new tech fast, stays calm in the weeds, and ships things that actually work.",
+  location: "Seattle, WA",
+  availability: "Open to SWE & tech roles · Seattle area or remote",
+  resumeUrl: "#", // TODO: link to your hosted résumé PDF
+  email: "elizabethakopov@gmail.com",
   socials: {
-    github: "https://github.com/yourhandle",
-    linkedin: "https://linkedin.com/in/yourhandle",
+    github: "https://github.com/eakopov",
+    linkedin: "https://linkedin.com/in/eakopov",
   },
   about:
-    "Hi! I'm a recent Computer Science graduate who genuinely lights up when code makes someone's day a little easier. I love clean architecture, delightful little details, and shipping. When I'm not at my keyboard you'll find me on a trail, tending a wildly overgrown garden, or sketching tiny creatures in the margins of my notebook. I'm looking for my first full-time software role on a team that values curiosity, kindness, and craft.",
+    "Hi! I'm Elizabeth — a Software Engineering graduate from Arizona State who lights up when code makes something work reliably and gracefully. I love building distributed systems, full-stack applications, and cloud-hosted services with Java, JavaScript, and AWS, and I'm happiest collaborating in an Agile team with Git-based workflows. Five+ years leading shifts at Starbucks taught me to stay calm under pressure, train and support a team, and keep things running when it's busy — skills I bring straight to engineering. I'm looking for a software or tech role in the Seattle area (or remote) on a team that values reliability, learning, and kindness.",
   stats: [
-    { label: "Projects grown", value: "12+", icon: Sprout },
-    { label: "Hackathons", value: "5", icon: Sun },
-    { label: "Open-source PRs", value: "30+", icon: Leaf },
-    { label: "Trails hiked", value: "lots", icon: Mountain },
+    { label: "Projects shipped", value: "4", icon: Sprout },
+    { label: "Years leading teams", value: "5+", icon: Sun },
+    { label: "Languages I code in", value: "5", icon: Leaf },
+    { label: "ASU SWE grad", value: "2025", icon: Mountain },
   ],
   projects: [
     {
-      title: "TaskFlow",
+      title: "Psyche Mission Llama Diner",
       blurb:
-        "Real-time collaborative task garden 🌱 — optimistic UI, websocket sync, and drag-and-drop boards built to handle 1k+ concurrent edits without breaking a sweat.",
-      tags: ["React", "Node.js", "WebSocket", "PostgreSQL"],
-      live: "#",
-      code: "#",
+        "🦙 Senior capstone sponsored by NASA's Psyche Mission education program — a single-room restaurant-sim game. I built the core gameplay loop and state management plus customer seating, order management, and delivery mechanics in GameMaker Language, grown by a 5-person Agile team on two-week sprints.",
+      tags: ["GameMaker Language", "Game Design", "Agile", "Git"],
       featured: true,
-      emoji: "🌱",
+      emoji: "🦙",
     },
     {
-      title: "LeetMate",
+      title: "Distributed To-Do List",
       blurb:
-        "An AI study buddy that grows spaced-repetition coding drills from your weak topics and cheers you on as your skills bloom.",
-      tags: ["Next.js", "TypeScript", "OpenAI", "Prisma"],
-      live: "#",
-      code: "#",
+        "A distributed client-server task manager in Java using gRPC and Protocol Buffers, with thread-safe server-side locking to support concurrent clients. Deployed on AWS EC2 with remote task creation and updates; builds and dependencies automated with Gradle.",
+      tags: ["Java", "gRPC", "Protobuf", "AWS EC2", "Gradle"],
       featured: true,
-      emoji: "🦉",
+      emoji: "🌐",
     },
     {
-      title: "CampusEats",
+      title: "Scheduling Software",
       blurb:
-        "Group food-ordering app for dorms — pool orders, split bills automatically, track delivery. Won 2nd at HackTheValley 🏆.",
-      tags: ["React Native", "Firebase", "Stripe"],
-      live: "#",
-      code: "#",
+        "Refactored a legacy Java codebase ('Memoranda') into a gym scheduling app — login, home, scheduling, and settings tabs with full add / edit / remove of schedule items. Built with a 5-person Agile Scrum team and automated build & testing via Gradle and GitHub CI.",
+      tags: ["Java", "Agile Scrum", "Gradle", "GitHub CI"],
       featured: false,
-      emoji: "🍕",
+      emoji: "📅",
     },
     {
-      title: "PixelSort",
+      title: "Library Search Database",
       blurb:
-        "A WebGL image-glitch playground that runs pixel-sorting shaders entirely in the browser at a buttery 60fps.",
-      tags: ["WebGL", "GLSL", "Canvas"],
-      live: "#",
-      code: "#",
+        "A relational MySQL database for managing a library catalog, with advanced queries to search books by author, title, genre, and availability.",
+      tags: ["MySQL", "SQL", "Database Design"],
       featured: false,
-      emoji: "🎨",
-    },
-    {
-      title: "devlog",
-      blurb:
-        "A tiny, friendly static-site generator for developer blogs — Markdown in, fast static HTML out, with code highlighting.",
-      tags: ["Go", "CLI", "Markdown"],
-      live: "#",
-      code: "#",
-      featured: false,
-      emoji: "🪵",
-    },
-    {
-      title: "Birdsong",
-      blurb:
-        "Browser-based modular synth using the Web Audio API with a node-graph patch editor. Make weird, wonderful nature sounds.",
-      tags: ["Web Audio", "React", "Canvas"],
-      live: "#",
-      code: "#",
-      featured: false,
-      emoji: "🐦",
+      emoji: "📚",
     },
   ],
   experience: [
     {
-      role: "Software Engineering Intern",
-      org: "Northbeam Labs",
-      period: "Summer 2025",
+      role: "Shift Supervisor",
+      org: "Starbucks",
+      period: "Aug 2020 – Mar 2026",
       points: [
-        "Built an internal analytics dashboard used daily by 40+ employees, cutting report time from hours to seconds.",
-        "Shipped 3 production features and reduced API p95 latency by 35% through query optimization.",
-      ],
-    },
-    {
-      role: "Undergraduate Research Assistant",
-      org: "University HCI Lab",
-      period: "2024 – 2025",
-      points: [
-        "Prototyped accessibility tooling for low-vision users; co-authored a paper accepted to a student symposium.",
-        "Ran usability studies with 25+ participants and turned findings into real design changes.",
-      ],
-    },
-    {
-      role: "Teaching Assistant — Data Structures",
-      org: "Department of Computer Science",
-      period: "2023 – 2024",
-      points: [
-        "Led weekly lab sections for 60 students and held (very caffeinated) office hours.",
-        "Wrote autograded assignments and helped lift average exam scores year over year.",
+        "Supervised teams of 8+ during high-volume shifts, adjusting station workflows for efficiency and on-time task completion.",
+        "Trained new baristas and shift-supervisor hires on store operations, safety procedures, and customer service standards.",
+        "Managed daily cash operations — till balancing, safe management, and weekly tip distribution.",
+        "Oversaw inventory with daily product orders, outage tracking, and biweekly audits to keep stock accurate.",
       ],
     },
   ],
   education: {
-    school: "State University",
-    degree: "B.S. in Computer Science",
-    period: "2022 – 2026",
-    detail: "GPA 3.8 · Dean's List · Algorithms, Distributed Systems, OS, Databases, ML",
+    school: "Arizona State University",
+    degree: "B.S. in Software Engineering",
+    period: "May 2025",
+    detail:
+      "Relevant coursework: Web-Based Applications, Mobile Systems, Software Systems, Database Management, Software Enterprise.",
   },
   skills: {
-    Languages: ["TypeScript", "JavaScript", "Python", "Go", "Java", "SQL"],
-    Frontend: ["React", "Next.js", "Tailwind", "React Native"],
-    Backend: ["Node.js", "Express", "PostgreSQL", "Prisma", "Redis"],
-    Toolshed: ["Git", "Docker", "AWS", "Linux", "CI/CD"],
+    Languages: ["Java", "JavaScript", "Python", "C/C++", "PHP"],
+    Frontend: ["HTML", "CSS", "React.js", "Bootstrap"],
+    Backend: ["Node.js", "gRPC", "Protobuf", "MySQL", "MongoDB"],
+    Toolshed: ["AWS (EC2)", "Git", "GitHub", "Gradle", "VirtualBox"],
   },
 };
 
@@ -302,7 +260,7 @@ function Hero() {
       <div className="relative mx-auto max-w-5xl">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/70 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-          Open to full-time SWE roles · happily relocating
+          {DATA.availability}
         </div>
         <h1 className="mt-6 text-5xl font-extrabold tracking-tight text-stone-800 sm:text-7xl font-display">
           Hi, I'm{" "}
@@ -568,8 +526,8 @@ function Contact() {
           <Flower2 className="a-sway mx-auto text-rose-400" size={40} />
           <h2 className="mt-4 text-4xl font-extrabold text-stone-800 sm:text-5xl font-display">Let's grow something together 🌻</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-stone-500">
-            I'm on the hunt for my first full-time software engineering role. If you're hiring, collaborating, or
-            just want to swap garden tips — my inbox is wide open.
+            I'm on the hunt for a software or tech role in the Seattle area (or remote). If you're hiring,
+            collaborating, or just want to swap garden tips — my inbox is wide open.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
