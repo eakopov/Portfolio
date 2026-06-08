@@ -19,6 +19,8 @@ import {
   Menu,
   X,
   Heart,
+  Sparkles,
+  Smartphone,
 } from "lucide-react";
 
 /* ============================================================
@@ -30,7 +32,7 @@ const DATA = {
   name: "Elizabeth Akopov",
   role: "Software Engineer",
   tagline:
-    "A Software Engineering grad who grows reliable distributed systems, full-stack apps, and cloud-hosted services — learns new tech fast, stays calm in the weeds, and ships things that actually work.",
+    "A Software Engineering grad building Android apps in Kotlin & Jetpack Compose — and putting Anthropic Claude and Claude Code to work every day to design, generate, and review code. I grow reliable software and automate the boring stuff.",
   location: "Seattle, WA",
   availability: "Open to SWE & tech roles · Seattle area or remote",
   resumeUrl: "#", // TODO: link to your hosted résumé PDF
@@ -40,7 +42,23 @@ const DATA = {
     linkedin: "https://linkedin.com/in/eakopov",
   },
   about:
-    "Hi! I'm Elizabeth — a Software Engineering graduate from Arizona State who lights up when code makes something work reliably and gracefully. I love building distributed systems, full-stack applications, and cloud-hosted services with Java, JavaScript, and AWS, and I'm happiest collaborating in an Agile team with Git-based workflows. Five+ years leading shifts at Starbucks taught me to stay calm under pressure, train and support a team, and keep things running when it's busy — skills I bring straight to engineering. I'm looking for a software or tech role in the Seattle area (or remote) on a team that values reliability, learning, and kindness.",
+    "Hi! I'm Elizabeth — a Software Engineering graduate from Arizona State who builds Android apps in Kotlin with Jetpack Compose, Room, and Hilt, and uses Anthropic Claude and Claude Code every day for design, code generation, prompt engineering, and reviewing LLM output before it ships. I love working across the stack with Java, JavaScript, Python, and AWS, and I've put AI to work in my own life too — an agent that automates my job search and a Claude-powered inbox that filters my mail and sends me a daily digest. Five+ years leading shifts at Starbucks taught me to stay calm under pressure and keep a team running. I'm looking for a software or tech role in the Seattle area (or remote) on a team that values reliability, learning, and shipping with AI.",
+  highlights: [
+    {
+      icon: Smartphone,
+      title: "Android engineering",
+      blurb:
+        "Kotlin + Jetpack Compose, Material 3, Room, Hilt, and MVVM. I build reactive, reliable apps — from schema design to reminders that survive a reboot.",
+      tags: ["Kotlin", "Jetpack Compose", "Room", "Hilt"],
+    },
+    {
+      icon: Sparkles,
+      title: "Building with AI",
+      blurb:
+        "Anthropic Claude & Claude Code in my daily workflow — generating and reviewing code, engineering prompts, and automating real tasks like my job search and inbox.",
+      tags: ["Claude", "Claude Code", "Prompt Engineering", "MCP"],
+    },
+  ],
   stats: [
     { label: "Projects shipped", value: "4", icon: Sprout },
     { label: "Years leading teams", value: "5+", icon: Sun },
@@ -49,11 +67,35 @@ const DATA = {
   ],
   projects: [
     {
+      title: "ReKeep — Android Notes App",
+      blurb:
+        "A Google Keep-style notes & reminders app in Kotlin with Jetpack Compose and Material 3. I pair-programmed with Claude and Claude Code on architecture, schema, and debugging — reviewing every AI-generated line before merging. Room database (notes, labels, checklist items) with a many-to-many cross-reference, Hilt DI across an MVVM stack, and AlarmManager reminders that survive reboots (Doze-aware exact alarms on API 31+).",
+      tags: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "MVVM", "Coroutines"],
+      featured: true,
+      emoji: "🤖",
+    },
+    {
+      title: "AI Job-Search Agent",
+      blurb:
+        "An AI agent that hunts and filters job postings for me — pulling company and role details and matching them against my résumé so the tedious parts of the job hunt run themselves. Built on Claude with a custom MCP connector.",
+      tags: ["Claude", "MCP", "Prompt Engineering", "Automation"],
+      featured: true,
+      emoji: "🔎",
+    },
+    {
+      title: "Smart Inbox + Daily Digest",
+      blurb:
+        "A Claude-powered inbox that auto-labels and filters incoming mail, then sends me a daily notification summarizing what actually matters — so nothing important gets buried. Built with Claude, a Gmail connector, and scheduled tasks.",
+      tags: ["Claude", "MCP", "Scheduled Tasks", "Automation"],
+      featured: true,
+      emoji: "📬",
+    },
+    {
       title: "Psyche Mission Llama Diner",
       blurb:
         "🦙 Senior capstone sponsored by NASA's Psyche Mission education program — a single-room restaurant-sim game. I built the core gameplay loop and state management plus customer seating, order management, and delivery mechanics in GameMaker Language, grown by a 5-person Agile team on two-week sprints.",
       tags: ["GameMaker Language", "Game Design", "Agile", "Git"],
-      featured: true,
+      featured: false,
       emoji: "🦙",
     },
     {
@@ -61,7 +103,7 @@ const DATA = {
       blurb:
         "A distributed client-server task manager in Java using gRPC and Protocol Buffers, with thread-safe server-side locking to support concurrent clients. Deployed on AWS EC2 with remote task creation and updates; builds and dependencies automated with Gradle.",
       tags: ["Java", "gRPC", "Protobuf", "AWS EC2", "Gradle"],
-      featured: true,
+      featured: false,
       emoji: "🌐",
     },
     {
@@ -102,10 +144,12 @@ const DATA = {
       "Relevant coursework: Web-Based Applications, Mobile Systems, Software Systems, Database Management, Software Enterprise.",
   },
   skills: {
-    Languages: ["Java", "JavaScript", "Python", "C/C++", "PHP"],
+    "AI Workflow": ["Anthropic Claude", "Claude Code", "Prompt Engineering", "LLM Output Review", "MCP", "Code Generation"],
+    Android: ["Android SDK", "Jetpack Compose", "Material 3", "Room", "Hilt", "Coroutines", "Kotlin Flow", "MVVM", "Navigation Compose"],
+    Languages: ["Kotlin", "Java", "JavaScript", "Python", "C/C++", "PHP"],
     Frontend: ["HTML", "CSS", "React.js", "Bootstrap"],
-    Backend: ["Node.js", "gRPC", "Protobuf", "MySQL", "MongoDB"],
-    Toolshed: ["AWS (EC2)", "Git", "GitHub", "Gradle", "VirtualBox"],
+    Backend: ["Node.js", "gRPC", "Protobuf", "REST APIs", "MySQL", "MongoDB"],
+    Toolshed: ["AWS (EC2)", "Git", "GitHub", "Gradle", "Android Studio", "VirtualBox"],
   },
 };
 
@@ -183,6 +227,7 @@ function SectionTitle({ icon: Icon, eyebrow, title, color }) {
 function Nav({ active }) {
   const [open, setOpen] = useState(false);
   const links = [
+    ["focus", "AI · Android"],
     ["about", "About"],
     ["projects", "Projects"],
     ["experience", "Journey"],
@@ -295,6 +340,59 @@ function Hero() {
             </a>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- highlights: AI & Android ---------- */
+function Highlights() {
+  return (
+    <section id="focus" className="px-6 pt-8 pb-4">
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[2rem] border-2 border-violet-100 bg-gradient-to-br from-violet-50 via-white to-lime-50 p-8 shadow-sm sm:p-10">
+            <Sparkles className="a-floaty pointer-events-none absolute -right-2 -top-2 text-violet-200" size={90} />
+            <div className="relative">
+              <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-violet-600">
+                <Sparkles size={18} className="a-sway" />
+                <span>what i'm growing right now</span>
+              </div>
+              <h2 className="mt-2 text-3xl font-extrabold text-stone-800 sm:text-4xl font-display">
+                Building with AI &amp; Android
+              </h2>
+              <div className="mt-7 grid gap-5 md:grid-cols-2">
+                {DATA.highlights.map((h) => {
+                  const Icon = h.icon;
+                  return (
+                    <div
+                      key={h.title}
+                      className="rounded-3xl border-2 border-white bg-white/70 p-6 shadow-sm backdrop-blur transition-transform hover:-translate-y-1"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-400 to-sky-400 text-white shadow-sm">
+                          <Icon size={20} />
+                        </span>
+                        <h3 className="text-lg font-bold text-stone-800 font-display">{h.title}</h3>
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-stone-600">{h.blurb}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {h.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-600"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -475,6 +573,8 @@ function Experience() {
 
 /* ---------- skills ---------- */
 const SKILL_THEMES = {
+  "AI Workflow": "from-violet-50 to-white border-violet-100 text-violet-700",
+  Android: "from-lime-50 to-white border-lime-100 text-lime-700",
   Languages: "from-emerald-50 to-white border-emerald-100 text-emerald-700",
   Frontend: "from-sky-50 to-white border-sky-100 text-sky-700",
   Backend: "from-amber-50 to-white border-amber-100 text-amber-700",
@@ -562,7 +662,7 @@ export default function Portfolio() {
   const [active, setActive] = useState("about");
 
   useEffect(() => {
-    const ids = ["about", "projects", "experience", "skills", "contact"];
+    const ids = ["focus", "about", "projects", "experience", "skills", "contact"];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -584,6 +684,7 @@ export default function Portfolio() {
       <Nav active={active} />
       <main>
         <Hero />
+        <Highlights />
         <About />
         <Projects />
         <Experience />
